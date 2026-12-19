@@ -1,0 +1,207 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>NovaTop – Recharge de jeux</title>
+<meta name="claude:search" content="Application mobile de démonstration pour recharger des monnaies virtuelles de jeux. Fond bleu nuit et prix dorés, cartes de packs en grille avec gemmes, badge de bonus, prix barré et pourcentage de remise. Barre d’onglets en bas (Boutique, Panier, Aide), panier et commande avec ID joueur. Ressemble à une boutique de top-up de jeux vidéo.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Boutique de recharge de monnaies virtuelles de jeux : choisis un jeu, un pack avec bonus, puis commande avec ton ID joueur.">
+<meta name="robots" content="index,follow">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="fr_FR">
+<meta property="og:title" content="NovaTop – Recharge de jeux">
+<meta property="og:description" content="Choisis ton jeu, un pack avec bonus, puis commande avec ton ID joueur.">
+<!-- Search Console : colle ici la balise google-site-verification fournie par Google -->
+<meta name="theme-color" content="#0A1030">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Barlow+Condensed:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#04081C;--bg2:#060C26;--sf:#0A1030;--ink:#fff;--mut:#8D94B8;--ln:#19214F;--ac:#CC8E2E;--ai:#1A1100;--tl:#D9A441;--act:#E2B45E;--er:#FF8576;--rd:#3A0F08;--g1:#D19A3A;--g2:#F2D38A;--g3:#8F5E14;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root[data-theme="light"]{--bg:#EEF1FA;--bg2:#E1E6F5;--sf:#fff;--ink:#0F1534;--mut:#555C7D;--ln:#D3D9EE;--ac:#A56A0F;--ai:#fff;--tl:#8A5A08;--act:#8A5A08;--er:#B3261E;--rd:#FBE3DE;--g1:#C98B2B;--g2:#F0CF86;--g3:#8F5E14;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html,body{height:100%;margin:0}
+html{background:var(--sf)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
+h1,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
+button{font:inherit;color:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg);border-inline:1px solid var(--ln)}
+.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sf);border-bottom:1px solid var(--ln)}
+.logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:8px}
+.chip{font-size:.75rem;font-weight:700;color:var(--mut);border:1px solid var(--ln);border-radius:999px;padding:2px 10px}
+main{flex:1;overflow-y:auto;padding:18px 16px 28px}
+h1{font-size:1.9rem;line-height:1.1;margin:0 0 14px;font-weight:800}
+.games{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px}
+.game{flex:none;display:flex;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:8px 14px 8px 8px;font-weight:700;min-height:52px}
+.game i{width:36px;height:36px;border-radius:10px;background:var(--g1);color:var(--ai);display:grid;place-items:center;font:800 1.1rem "Bricolage Grotesque",sans-serif;font-style:normal}
+.game[aria-selected="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
+.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.pk{position:relative;display:block;width:100%;padding:0;text-align:center;border:1px solid var(--ln);border-radius:18px;background:var(--sf);overflow:hidden;color:var(--ink)}
+.pk.sel{border-color:var(--ac)}
+.pk:active{transform:scale(.98)}
+.pk span{display:block}
+.pimg{background:var(--bg2);padding:22px 8px 8px}
+.pimg svg{display:block;width:100%;max-width:140px;height:auto;margin:0 auto}
+.pbody{position:relative;padding:16px 8px 16px}
+.amt{font:600 1.9rem/1.1 "Barlow Condensed","Bricolage Grotesque",sans-serif}
+.amt em{font-style:normal;color:var(--tl)}
+.amt .pl{display:inline;color:var(--tl);margin:0 5px}
+.unit{color:var(--mut);font-size:.8rem}
+.pr{color:var(--tl);font-size:1.1rem;margin-top:6px}
+.old{color:var(--mut);text-decoration:line-through}
+.off{display:inline-block!important;margin-top:8px;background:var(--rd);color:var(--ink);border-radius:10px;padding:3px 12px;font:600 1.1rem "Barlow Condensed",sans-serif}
+.xb{position:absolute;top:8px;left:8px;z-index:1;background:var(--rd);color:var(--ink);font-size:.78rem;padding:3px 10px;border-radius:8px 8px 8px 2px}
+.qb{position:absolute;top:8px;right:8px;z-index:1;background:var(--ac);color:var(--ai);font-weight:700;font-size:.8rem;border-radius:999px;min-width:26px;padding:1px 8px}
+.pc{position:absolute;right:10px;top:-14px;background:var(--sf);color:var(--tl);border-radius:12px 12px 12px 0;padding:1px 9px;font-size:.85rem}
+.cbar{display:flex;justify-content:space-between;align-items:center;margin:8px 12px;padding:0 18px;min-height:50px;border:0;border-radius:14px;background:var(--ac);color:var(--ai);font-weight:700}
+.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sf);border-top:1px solid var(--ln)}
+.tab{background:none;border:0;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;font-weight:700;color:var(--mut);position:relative}
+.tab[aria-current="page"]{color:var(--act)}
+.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--ac);color:var(--ai);border-radius:999px;font-size:.7rem;min-width:18px;padding:0 5px;text-align:center}
+.toast{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;pointer-events:none;white-space:nowrap}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
+.row small{color:var(--mut);display:block}
+.qty{display:flex;align-items:center;gap:10px}
+.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);font-size:1.2rem}
+.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;padding:16px 0 8px}
+label{display:block;font-weight:700;font-size:.9rem;margin:8px 0 4px}
+input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);font:inherit;color:inherit}
+.err{color:var(--er);font-size:.9rem;min-height:1.4em;margin:6px 0}
+.btn{width:100%;min-height:50px;background:var(--ac);color:var(--ai);border:0;border-radius:14px;font-weight:700}
+.empty{text-align:center;color:var(--mut);padding:40px 10px}
+.empty .btn{margin-top:16px;max-width:260px}
+.done{background:var(--sf);border-left:4px solid var(--tl);border-radius:8px;padding:14px 16px;margin-bottom:16px}
+details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}
+summary{font-weight:700;cursor:pointer}
+details p{margin:8px 0 0;color:var(--mut)}
+.help a{color:var(--act);font-weight:700}
+@media(prefers-reduced-motion:no-preference){.toast{animation:pop .2s}@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><g id="gem"><polygon points="-40,-62.5 40,-62.5 75,-22.5 -75,-22.5" fill="var(--g2)"/><polygon points="-75,-22.5 75,-22.5 0,62.5" fill="var(--g1)"/><polygon points="0,-22.5 75,-22.5 0,62.5" fill="var(--g3)"/><polygon points="-40,-62.5 -5,-62.5 -20,-22.5 -60,-22.5" fill="#fff" opacity=".28"/></g></defs></svg>
+<div class="app">
+  <div class="top"><div class="logo"><svg width="26" height="26" viewBox="0 0 200 200" aria-hidden="true"><polygon points="60,50 140,50 175,90 100,175 25,90" fill="var(--g1)"/><polygon points="25,90 175,90 100,175" fill="var(--g3)"/></svg>NovaTop</div><span class="chip">Démo</span></div>
+
+  <main id="main">
+    <section id="s-shop">
+      <h1>Boutique</h1>
+      <div class="games" id="games" role="tablist" aria-label="Jeux"></div>
+      <div id="packs" class="packs"></div>
+    </section>
+    <section id="s-cart" hidden>
+      <h1>Panier</h1>
+      <div id="cartBody"></div>
+    </section>
+    <section id="s-help" class="help" hidden>
+      <h1>Aide</h1>
+      <details><summary>Où trouver mon ID joueur ?</summary><p>Dans le profil de ton jeu. Un ID n’est pas un mot de passe : ne donne jamais ton mot de passe à une boutique.</p></details>
+      <details><summary>Quels moyens de paiement ?</summary><p>Aucun pour l’instant : cette boutique est une démonstration et ne traite aucun paiement.</p></details>
+      <details><summary>Quand ma recharge arrive-t-elle ?</summary><p>Dans cette démo, rien n’est livré. Dans une vraie boutique, la livraison suit la confirmation du paiement.</p></details>
+      <p>Une autre question ? Écris à <a href="mailto:support@novatop.example">support@novatop.example</a> avec ton numéro de commande.</p>
+    </section>
+  </main>
+
+  <button class="cbar" id="cbar" hidden><span id="cbn"></span><span id="cbt"></span></button>
+  <div class="toast" id="toast" role="status" hidden></div>
+
+  <nav class="tabs" aria-label="Navigation">
+    <button class="tab" data-s="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Boutique</button>
+    <button class="tab" data-s="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h3l2.5 11h10L21 7H7"/></svg>Panier<span class="badge" id="badge" hidden>0</span></button>
+    <button class="tab" data-s="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>Aide</button>
+  </nav>
+</div>
+
+<script>
+var G=[
+ {n:"Arène Zéro",u:"Crédits",p:[[60,0,.99],[300,25,4.99],[600,60,9.99],[1500,300,24.99]]},
+ {n:"Royaume d’Aether",u:"Cristaux",p:[[80,0,.99],[400,40,4.99],[900,110,9.99],[2000,420,19.99]]},
+ {n:"Drift Racers",u:"Jetons",p:[[100,0,1.49],[500,50,6.99],[1200,200,14.99],[2800,700,29.99]]}
+];
+var cur=0,cart=[],scr="shop",tt;
+var $=function(i){return document.getElementById(i)};
+var eur=function(n){return n.toFixed(2).replace(".",",")+" €"};
+var nf=function(n){return n.toLocaleString("fr-FR")};
+function np(o){return Math.round(o*90)/100}
+var CL=[[[100,78,.85]],[[124,74,.74],[76,88,.62]],[[100,64,.74],[66,92,.55],[134,86,.58]],[[122,58,.7],[82,70,.64],[56,98,.5],[144,94,.52]]];
+function cluster(n){
+  return '<svg viewBox="0 0 200 150" aria-hidden="true">'+CL[Math.min(n,4)-1].map(function(c){return '<use href="#gem" transform="translate('+c[0]+' '+c[1]+') scale('+c[2]+')"/>'}).join("")+'</svg>';
+}
+function count(){return cart.reduce(function(s,c){return s+c.q},0)}
+function total(){return cart.reduce(function(s,c){return s+c.price*c.q},0)}
+
+function renderGames(){
+  $("games").innerHTML=G.map(function(g,i){return '<button class="game" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'"><i>'+g.n.charAt(0)+'</i>'+g.n+'</button>'}).join("");
+}
+function renderPacks(){
+  var g=G[cur];
+  $("packs").innerHTML=g.p.map(function(p,i){
+    var n=np(p[2]),pct=+((p[2]-n)/p[2]*100).toFixed(2),id=g.n+p[0],q=0;
+    cart.forEach(function(c){if(c.id===id)q=c.q});
+    return '<button class="pk'+(q?' sel':'')+'" data-i="'+i+'" aria-label="Ajouter '+nf(p[0]+p[1])+' '+g.u+' pour '+eur(n)+'">'+
+    (p[1]?'<span class="xb">Bonus offert</span>':'')+(q?'<span class="qb">×'+q+'</span>':'')+
+    '<span class="pimg">'+cluster(i+1)+'</span><span class="pbody">'+
+    (p[1]?'<span class="pc">'+Math.round(p[1]/p[0]*100)+'%</span>':'')+
+    '<span class="amt">'+nf(p[0])+(p[1]?'<span class="pl">+</span><em>'+nf(p[1])+'</em>':'')+'</span>'+
+    '<span class="unit">'+g.u+'</span><span class="pr">'+eur(n)+'</span><span class="old">'+eur(p[2])+'</span>'+
+    '<span class="off">-'+String(pct).replace(".",",")+'%</span></span></button>';
+  }).join("");
+}
+function renderCart(msg){
+  var n=count();
+  $("badge").hidden=!n;$("badge").textContent=n;
+  $("cbar").hidden=!n||scr==="cart";
+  $("cbn").textContent="Voir le panier ("+n+")";$("cbt").textContent=eur(total());
+  var b=$("cartBody");
+  if(msg){b.innerHTML='<div class="done" id="dm"></div><button class="btn" id="back">Retour à la boutique</button>';$("dm").textContent=msg;return}
+  if(!cart.length){b.innerHTML='<div class="empty">Ton panier est vide.<br><button class="btn" id="back">Voir les packs</button></div>';return}
+  b.innerHTML=cart.map(function(c,i){
+    return '<div class="row"><div>'+c.label+'<small>'+eur(c.price)+' l’unité</small></div>'+
+    '<div class="qty"><button data-m="'+i+'" aria-label="Retirer un">−</button><span>'+c.q+'</span><button data-p="'+i+'" aria-label="Ajouter un">+</button></div></div>';
+  }).join("")+
+  '<div class="tot"><span>Total</span><span>'+eur(total())+'</span></div>'+
+  '<label for="pid">ID joueur</label><input id="pid" autocomplete="off" placeholder="Ex. 5123456789">'+
+  '<div class="err" id="err" role="alert"></div><button class="btn" id="buy">Commander</button>';
+}
+function show(s){
+  scr=s;
+  ["shop","cart","help"].forEach(function(k){$("s-"+k).hidden=(k!==s)});
+  document.querySelectorAll(".tab").forEach(function(t){
+    if(t.dataset.s===s)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
+  });
+  $("main").scrollTop=0;renderCart();
+}
+function toast(t){
+  var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},1300);
+}
+document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(t)show(t.dataset.s)});
+$("cbar").addEventListener("click",function(){show("cart")});
+$("games").addEventListener("click",function(e){var t=e.target.closest(".game");if(!t)return;cur=+t.dataset.i;renderGames();renderPacks()});
+$("packs").addEventListener("click",function(e){
+  var a=e.target.closest(".pk");if(!a)return;
+  var i=+a.dataset.i,g=G[cur],p=g.p[i],id=g.n+p[0];
+  var ex=cart.filter(function(c){return c.id===id})[0];
+  if(ex)ex.q++;else cart.push({id:id,q:1,price:np(p[2]),label:nf(p[0]+p[1])+" "+g.u+" · "+g.n});
+  renderCart();renderPacks();toast("Ajouté au panier");
+  var f=$("packs").querySelector('[data-i="'+i+'"]');if(f)f.focus();
+});
+$("cartBody").addEventListener("click",function(e){
+  var t=e.target;
+  if(t.dataset.p!==undefined){cart[+t.dataset.p].q++;renderCart()}
+  else if(t.dataset.m!==undefined){var i=+t.dataset.m;if(--cart[i].q<=0)cart.splice(i,1);renderCart()}
+  else if(t.id==="back"){show("shop")}
+  else if(t.id==="buy"){
+    var v=$("pid").value.trim();
+    if(!/^[A-Za-z0-9]{5,20}$/.test(v)){$("err").textContent="Entre un ID joueur de 5 à 20 lettres ou chiffres.";$("pid").focus();return}
+    var n="NT-"+Math.floor(100000+Math.random()*900000);
+    cart=[];renderCart("Commande "+n+" enregistrée pour l’ID "+v+". Démo : aucun paiement n’a été effectué et rien n’a été livré.");
+  }
+});
+renderGames();renderPacks();show("shop");
+</script>
+</body>
+</html>
