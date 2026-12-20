@@ -1,233 +1,208 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="utf-8">
-<title>NovaTop – Recharge de jeux</title>
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="Boutique de recharge PUBG Mobile UC, Free Fire et Pièces eFootball avec Airtel Money Tchad, Moov Money Tchad et Carte bancaire.">
-<meta name="robots" content="index,follow">
-<meta property="og:type" content="website">
-<meta property="og:locale" content="fr_FR">
-<meta property="og:title" content="NovaTop – Recharge de jeux">
-<meta property="og:description" content="Choisis ton jeu, un pack avec bonus, ton moyen de paiement et ton ID joueur.">
-<meta name="theme-color" content="#0A1030">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=Barlow+Condensed:wght@600&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080D25">
+<meta name="description" content="NovaTop - Recharge PUBG Mobile UC au Tchad">
+<title>NovaTop - PUBG Mobile UC</title>
 <style>
-:root{--bg:#04081C;--bg2:#060C26;--sf:#0A1030;--ink:#fff;--mut:#8D94B8;--ln:#19214F;--ac:#CC8E2E;--ai:#1A1100;--tl:#D9A441;--act:#E2B45E;--er:#FF8576;--rd:#3A0F08;--g1:#D19A3A;--g2:#F2D38A;--g3:#8F5E14;color-scheme:dark;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-*,*::before,*::after{box-sizing:border-box}
-[hidden]{display:none!important}
-html,body{height:100%;margin:0}
-html{background:var(--sf)}
-body{background:var(--bg);color:var(--ink);font:400 16px/1.45 "DM Sans",system-ui,sans-serif;overflow:hidden;overscroll-behavior:none;-webkit-tap-highlight-color:transparent}
-h1,.logo{font-family:"Bricolage Grotesque","DM Sans",system-ui,sans-serif;letter-spacing:-.02em}
-button{font:inherit;color:inherit;cursor:pointer}
-:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
-.app{height:100%;max-width:560px;margin:0 auto;display:flex;flex-direction:column;position:relative;background:var(--bg);border-inline:1px solid var(--ln)}
-.top{display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:var(--sf);border-bottom:1px solid var(--ln)}
-.logo{font-weight:800;font-size:1.3rem;display:flex;align-items:center;gap:10px}
-.logo-img{width:32px;height:32px;border-radius:9px;object-fit:cover;border:1px solid var(--ac)}
-.chip{font-size:.75rem;font-weight:700;color:var(--tl);border:1px solid var(--ln);border-radius:999px;padding:2px 10px}
-main{flex:1;overflow-y:auto;padding:18px 16px 28px}
-h1{font-size:1.9rem;line-height:1.1;margin:0 0 14px;font-weight:800}
-.games{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 16px;padding:2px 16px 6px}
-.game{flex:none;display:flex;align-items:center;gap:10px;background:var(--sf);border:2px solid var(--ln);border-radius:14px;padding:8px 14px 8px 8px;font-weight:700;min-height:52px}
-.game-thumb{width:36px;height:36px;border-radius:10px;object-fit:cover;border:1px solid var(--ln)}
-.game[aria-selected="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
-.packs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.pk{position:relative;display:block;width:100%;padding:0;text-align:center;border:1px solid var(--ln);border-radius:18px;background:var(--sf);overflow:hidden;color:var(--ink)}
-.pk.sel{border-color:var(--ac)}
-.pk:active{transform:scale(.98)}
-.pk span{display:block}
-.pimg{background:var(--bg2);padding:12px}
-.pimg img{display:block;width:100%;height:96px;object-fit:cover;border-radius:12px}
-.pbody{position:relative;padding:16px 8px 16px}
-.amt{font:600 1.85rem/1.1 "Barlow Condensed","Bricolage Grotesque",sans-serif}
-.amt em{font-style:normal;color:var(--tl)}
-.amt .pl{display:inline;color:var(--tl);margin:0 5px}
-.unit{color:var(--mut);font-size:.82rem}
-.pr{color:var(--tl);font-size:1.08rem;font-weight:700;margin-top:6px}
-.old{color:var(--mut);text-decoration:line-through;font-size:.88rem}
-.off{display:inline-block!important;margin-top:8px;background:var(--rd);color:var(--ink);border-radius:10px;padding:3px 12px;font:600 1.05rem "Barlow Condensed",sans-serif}
-.xb{position:absolute;top:8px;left:8px;z-index:1;background:var(--rd);color:var(--ink);font-size:.78rem;padding:3px 10px;border-radius:8px 8px 8px 2px}
-.qb{position:absolute;top:8px;right:8px;z-index:1;background:var(--ac);color:var(--ai);font-weight:700;font-size:.8rem;border-radius:999px;min-width:26px;padding:1px 8px}
-.pc{position:absolute;right:10px;top:-14px;background:var(--sf);color:var(--tl);border-radius:12px 12px 12px 0;padding:1px 9px;font-size:.85rem}
-.cbar{display:flex;justify-content:space-between;align-items:center;margin:8px 12px;padding:0 18px;min-height:50px;border:0;border-radius:14px;background:var(--ac);color:var(--ai);font-weight:700}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);background:var(--sf);border-top:1px solid var(--ln)}
-.tab{background:none;border:0;padding:8px 0 9px;display:flex;flex-direction:column;align-items:center;gap:2px;font-size:.78rem;font-weight:700;color:var(--mut);position:relative}
-.tab[aria-current="page"]{color:var(--act)}
-.tab svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.badge{position:absolute;top:2px;left:calc(50% + 6px);background:var(--ac);color:var(--ai);border-radius:999px;font-size:.7rem;min-width:18px;padding:0 5px;text-align:center}
-.toast{position:absolute;left:50%;bottom:132px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:9px 16px;border-radius:999px;font-weight:700;font-size:.9rem;pointer-events:none;white-space:nowrap}
-.row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-bottom:1px solid var(--ln)}
-.row small{color:var(--mut);display:block}
-.qty{display:flex;align-items:center;gap:10px}
-.qty button{width:40px;height:40px;border-radius:10px;border:1px solid var(--ln);background:var(--sf);font-size:1.2rem}
-.tot{display:flex;justify-content:space-between;font-weight:700;font-size:1.2rem;padding:16px 0 8px}
-label{display:block;font-weight:700;font-size:.9rem;margin:10px 0 6px}
-input{width:100%;min-height:48px;padding:0 12px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);font:inherit;color:inherit}
-.pay-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:8px}
-.pay-opt{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:10px 6px;border-radius:12px;border:2px solid var(--ln);background:var(--sf);font-size:.78rem;font-weight:700;text-align:center}
-.pay-opt[aria-checked="true"]{border-color:var(--ac);box-shadow:0 0 0 1px var(--ac) inset}
-.pay-tag{display:inline-flex;align-items:center;justify-content:center;padding:3px 8px;border-radius:8px;font-size:.72rem;font-weight:800;color:#fff}
-.pay-airtel{background:#E4002B}
-.pay-moov{background:#005BBB}
-.pay-card{background:#222B5E;border:1px solid var(--tl)}
-.err{color:var(--er);font-size:.9rem;min-height:1.4em;margin:6px 0}
-.btn{width:100%;min-height:50px;background:var(--ac);color:var(--ai);border:0;border-radius:14px;font-weight:700}
-.empty{text-align:center;color:var(--mut);padding:40px 10px}
-.empty .btn{margin-top:16px;max-width:260px}
-.done{background:var(--sf);border-left:4px solid var(--tl);border-radius:8px;padding:14px 16px;margin-bottom:16px;line-height:1.55}
-details{background:var(--sf);border:1px solid var(--ln);border-radius:12px;padding:12px 14px;margin-bottom:10px}
-summary{font-weight:700;cursor:pointer}
-details p{margin:8px 0 0;color:var(--mut)}
-.help a{color:var(--act);font-weight:700}
-@media(prefers-reduced-motion:no-preference){.toast{animation:pop .2s}@keyframes pop{from{opacity:0;transform:translate(-50%,8px)}}}
+:root{--bg:#05091c;--panel:#0d1533;--gold:#e4ad4e;--gold2:#ffdc91;--muted:#a4accb;--border:#25315b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
+.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}
+.logo img{width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid var(--gold)}
+.country{color:var(--gold2);font-size:11px;border:1px solid var(--border);padding:7px 10px;border-radius:20px}
+main{max-width:650px;margin:auto;padding:18px 15px 40px}
+h1{font-size:27px;margin:10px 0}
+.subtitle{color:var(--muted);margin-bottom:20px}
+.hero{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:24px}
+.hero img{width:100%;display:block;max-height:250px;object-fit:cover}
+.hero-text{padding:14px;color:var(--gold2);font-weight:700}
+.section-title{font-size:19px;margin:22px 0 12px}
+.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.pack{background:var(--panel);border:2px solid var(--border);border-radius:16px;padding:17px 8px;text-align:center;color:white;min-height:155px}
+.pack.selected{border-color:var(--gold);background:#111c40}
+.uc{font-size:26px;font-weight:800;color:var(--gold2)}
+.bonus{color:#9ee6b0;font-size:12px;margin:5px 0}
+.price{font-size:18px;font-weight:800;margin-top:12px}
+.old-price{color:var(--muted);font-size:12px;text-decoration:line-through}
+.discount{display:inline-block;margin-top:7px;padding:4px 9px;background:#4a1b18;color:#ffb1a8;border-radius:7px;font-size:11px;font-weight:800}
+.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:20px}
+.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.payment{background:#111c40;color:white;border:2px solid var(--border);border-radius:12px;padding:12px 5px;font-size:12px;font-weight:700}
+.payment.active{border-color:var(--gold);color:var(--gold2)}
+.payment small{display:block;margin-top:5px;color:var(--muted)}
+label{display:block;margin:15px 0 7px;font-weight:700;font-size:14px}
+input{width:100%;padding:14px;background:#080e27;border:1px solid var(--border);border-radius:10px;color:white;outline:none}
+input:focus{border-color:var(--gold)}
+.total{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:20px 0}
+.total strong{color:var(--gold2)}
+.order{width:100%;padding:15px;background:linear-gradient(100deg,#c58a2d,#f1cb79);color:#171000;border:0;border-radius:12px;font-size:16px;font-weight:800}
+.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}
+.result{display:none;padding:14px;margin-top:15px;border:1px solid var(--gold);border-radius:12px;line-height:1.6}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
+@media(max-width:380px){.payment-options{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-<div class="app">
-  <div class="top">
-    <div class="logo">
-      <img class="logo-img" src="14946.jpg" alt="Logo NovaTop">
-      NovaTop
-    </div>
-    <span class="chip">Tchad · FCFA</span>
+<header>
+  <div class="logo">
+    <img src="14946.jpg" alt="NovaTop">
+    NovaTop
+  </div>
+  <div class="country">TCHAD · PUBG MOBILE</div>
+</header>
+
+<main>
+  <h1>Recharge PUBG Mobile</h1>
+  <p class="subtitle">Choisis ton pack UC et ton moyen de paiement.</p>
+
+  <div class="hero">
+    <img src="14946.jpg" alt="UC PUBG Mobile">
+    <div class="hero-text">Bienvenue chez NovaTop - Recharge PUBG Mobile.</div>
   </div>
 
-  <main id="main">
-    <section id="s-shop">
-      <h1>Boutique</h1>
-      <div class="games" id="games" role="tablist" aria-label="Jeux"></div>
-      <div id="packs" class="packs"></div>
-    </section>
-    <section id="s-cart" hidden>
-      <h1>Panier</h1>
-      <div id="cartBody"></div>
-    </section>
-    <section id="s-help" class="help" hidden>
-      <h1>Aide</h1>
-      <details><summary>Où trouver mon ID joueur ?</summary><p>Dans le profil de PUBG Mobile, Free Fire ou eFootball. Ne donne jamais ton mot de passe.</p></details>
-      <details><summary>Quels moyens de paiement sont acceptés ?</summary><p>Airtel Money Tchad, Moov Money Tchad et Carte bancaire.</p></details>
-      <details><summary>Quand ma recharge arrive-t-elle ?</summary><p>La livraison suit la validation de ton paiement après vérification de l’ID joueur.</p></details>
-      <p>Support : <a href="mailto:support@novatop.example">support@novatop.example</a></p>
-    </section>
-  </main>
+  <h2 class="section-title">1. Choisir un pack UC</h2>
+  <div class="packs" id="packs"></div>
 
-  <button class="cbar" id="cbar" hidden><span id="cbn"></span><span id="cbt"></span></button>
-  <div class="toast" id="toast" role="status" hidden></div>
+  <div class="panel">
+    <h2 class="section-title">2. Moyen de paiement</h2>
+    <div class="payment-options">
+      <button type="button" class="payment active" data-method="airtel">Airtel Money<small>FCFA</small></button>
+      <button type="button" class="payment" data-method="moov">Moov Money<small>FCFA</small></button>
+      <button type="button" class="payment" data-method="card">Carte bancaire<small>USD ($)</small></button>
+    </div>
 
-  <nav class="tabs" aria-label="Navigation">
-    <button class="tab" data-s="shop"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 8a3 3 0 0 1 6 0"/></svg>Boutique</button>
-    <button class="tab" data-s="cart"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="20" r="1.5"/><circle cx="18" cy="20" r="1.5"/><path d="M3 4h3l2.5 11h10L21 7H7"/></svg>Panier<span class="badge" id="badge" hidden>0</span></button>
-    <button class="tab" data-s="help"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.7.4-1 .9-1 1.7"/><path d="M12 17h.01"/></svg>Aide</button>
-  </nav>
-</div>
+    <h2 class="section-title">3. Informations du joueur</h2>
+    <label for="playerId">ID joueur PUBG Mobile</label>
+    <input id="playerId" type="text" maxlength="20" placeholder="Entre ton ID joueur" autocomplete="off">
+
+    <label for="contact">Numéro de contact</label>
+    <input id="contact" type="tel" placeholder="Ton numéro de téléphone" autocomplete="tel">
+
+    <div class="total">
+      <span>Total à payer</span>
+      <strong id="total">750 FCFA</strong>
+    </div>
+
+    <button class="order" id="orderButton">Continuer</button>
+    <div class="result" id="result" role="status"></div>
+
+    <p class="notice">
+      Les tarifs FCFA s'appliquent à Airtel Money et Moov Money.
+      Les tarifs USD s'appliquent à la carte bancaire.
+      Ne communique jamais ton mot de passe PUBG Mobile ni le code secret de ta carte.
+      <br><br>
+      Version de démonstration : le paiement réel et la livraison automatique des UC ne sont pas encore connectés.
+    </p>
+  </div>
+</main>
+
+<footer>© 2026 NovaTop - Recharge PUBG Mobile UC</footer>
 
 <script>
-var LOGO_IMG="14946.jpg";
-var G=[
- {n:"PUBG Mobile",u:"UC",p:[[60,0,750],[300,25,3500],[600,60,6800],[1500,300,16500]]},
- {n:"Free Fire",u:"Diamants",p:[[100,10,800],[310,31,2400],[520,52,3900],[1060,106,7800]]},
- {n:"eFootball",u:"Pièces",p:[[130,0,900],[550,0,3600],[1040,0,6700],[2130,0,13200]]}
+const products=[
+ {uc:60,bonus:0,fcfa:750,usd:0.99},
+ {uc:300,bonus:25,fcfa:3500,usd:4.99},
+ {uc:600,bonus:60,fcfa:6800,usd:9.99},
+ {uc:1500,bonus:300,fcfa:16500,usd:23.75,oldUsd:25,discount:5}
 ];
-var PAY=[
- {id:"airtel",label:"Airtel Money Tchad",cls:"pay-airtel",badge:"AIRTEL",ph:"Numéro Airtel Money (ex. 66xxxxxx)"},
- {id:"moov",label:"Moov Money Tchad",cls:"pay-moov",badge:"MOOV",ph:"Numéro Moov Money (ex. 99xxxxxx)"},
- {id:"card",label:"Carte bancaire",cls:"pay-card",badge:"CARTE",ph:"Référence / titulaire ou note carte"}
-];
-var cur=0,cart=[],scr="shop",paySel="airtel",tt;
-var $=function(i){return document.getElementById(i)};
-var fcfa=function(n){return Math.round(n).toLocaleString("fr-FR")+" FCFA"};
-var nf=function(n){return n.toLocaleString("fr-FR")};
-function np(o){return Math.round(o*0.9)}
-function count(){return cart.reduce(function(s,c){return s+c.q},0)}
-function total(){return cart.reduce(function(s,c){return s+c.price*c.q},0)}
 
-function renderGames(){
-  $("games").innerHTML=G.map(function(g,i){
-    return '<button class="game" role="tab" aria-selected="'+(i===cur)+'" data-i="'+i+'"><img class="game-thumb" src="'+LOGO_IMG+'" alt="">'+g.n+'</button>';
-  }).join("");
+let selectedProduct=0;
+let selectedMethod="airtel";
+
+const packs=document.getElementById("packs");
+const total=document.getElementById("total");
+const result=document.getElementById("result");
+
+function moneyFCFA(value){
+ return value.toLocaleString("fr-FR")+" FCFA";
 }
+function moneyUSD(value){
+ return "$"+value.toFixed(2);
+}
+
 function renderPacks(){
-  var g=G[cur];
-  $("packs").innerHTML=g.p.map(function(p,i){
-    var n=np(p[2]),pct=Math.round((p[2]-n)/p[2]*100),id=g.n+p[0],q=0;
-    cart.forEach(function(c){if(c.id===id)q=c.q});
-    return '<button class="pk'+(q?' sel':'')+'" data-i="'+i+'" aria-label="Ajouter '+nf(p[0]+p[1])+' '+g.u+' pour '+fcfa(n)+'">'+
-    (p[1]?'<span class="xb">Bonus offert</span>':'')+(q?'<span class="qb">×'+q+'</span>':'')+
-    '<span class="pimg"><img src="'+LOGO_IMG+'" alt="'+g.n+' '+g.u+'"></span><span class="pbody">'+
-    (p[1]?'<span class="pc">+'+Math.round(p[1]/p[0]*100)+'%</span>':'')+
-    '<span class="amt">'+nf(p[0])+(p[1]?'<span class="pl">+</span><em>'+nf(p[1])+'</em>':'')+'</span>'+
-    '<span class="unit">'+g.u+'</span><span class="pr">'+fcfa(n)+'</span><span class="old">'+fcfa(p[2])+'</span>'+
-    '<span class="off">-'+pct+'%</span></span></button>';
-  }).join("");
+ packs.innerHTML=products.map((p,index)=>{
+  const price=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
+  return `
+   <button type="button" class="pack ${index===selectedProduct?"selected":""}" data-index="${index}">
+    <div class="uc">${p.uc.toLocaleString("fr-FR")} UC</div>
+    ${p.bonus?`<div class="bonus">+ ${p.bonus} UC bonus</div>`:""}
+    <div class="price">${price}</div>
+    ${selectedMethod==="card"&&p.oldUsd?`
+     <div class="old-price">Ancien prix : ${moneyUSD(p.oldUsd)}</div>
+     <div class="discount">-${p.discount}% DE RÉDUCTION</div>
+    `:""}
+   </button>
+  `;
+ }).join("");
 }
-function renderCart(msg){
-  var n=count();
-  $("badge").hidden=!n;$("badge").textContent=n;
-  $("cbar").hidden=!n||scr==="cart";
-  $("cbn").textContent="Voir le panier ("+n+")";$("cbt").textContent=fcfa(total());
-  var b=$("cartBody");
-  if(msg){b.innerHTML='<div class="done" id="dm"></div><button class="btn" id="back">Retour à la boutique</button>';$("dm").textContent=msg;return}
-  if(!cart.length){b.innerHTML='<div class="empty">Ton panier est vide.<br><button class="btn" id="back">Voir les packs</button></div>';return}
-  var activePay=PAY.filter(function(m){return m.id===paySel})[0]||PAY[0];
-  b.innerHTML=cart.map(function(c,i){
-    return '<div class="row"><div>'+c.label+'<small>'+fcfa(c.price)+' l’unité</small></div>'+
-    '<div class="qty"><button data-m="'+i+'" aria-label="Retirer un">−</button><span>'+c.q+'</span><button data-p="'+i+'" aria-label="Ajouter un">+</button></div></div>';
-  }).join("")+
-  '<div class="tot"><span>Total</span><span>'+fcfa(total())+'</span></div>'+
-  '<label>Moyen de paiement</label><div class="pay-grid" role="radiogroup" aria-label="Moyen de paiement">'+
-  PAY.map(function(m){
-    return '<button type="button" class="pay-opt" role="radio" aria-checked="'+(m.id===paySel)+'" data-pay="'+m.id+'"><span class="pay-tag '+m.cls+'">'+m.badge+'</span><span>'+m.label+'</span></button>';
-  }).join("")+'</div>'+
-  '<label for="pid">ID joueur</label><input id="pid" autocomplete="off" placeholder="Ex. 5123456789">'+
-  '<label for="pinfo">Contact / référence paiement</label><input id="pinfo" autocomplete="off" placeholder="'+activePay.ph+'">'+
-  '<div class="err" id="err" role="alert"></div><button class="btn" id="buy">Commander</button>';
+
+function updateTotal(){
+ const p=products[selectedProduct];
+ total.textContent=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
+ document.querySelectorAll(".payment").forEach(button=>{
+  const active=button.dataset.method===selectedMethod;
+  button.classList.toggle("active",active);
+  button.setAttribute("aria-pressed",active);
+ });
+ renderPacks();
 }
-function show(s){
-  scr=s;
-  ["shop","cart","help"].forEach(function(k){$("s-"+k).hidden=(k!==s)});
-  document.querySelectorAll(".tab").forEach(function(t){
-    if(t.dataset.s===s)t.setAttribute("aria-current","page");else t.removeAttribute("aria-current");
-  });
-  $("main").scrollTop=0;renderCart();
-}
-function toast(t){
-  var e=$("toast");e.textContent=t;e.hidden=false;clearTimeout(tt);tt=setTimeout(function(){e.hidden=true},1300);
-}
-document.querySelector(".tabs").addEventListener("click",function(e){var t=e.target.closest(".tab");if(t)show(t.dataset.s)});
-$("cbar").addEventListener("click",function(){show("cart")});
-$("games").addEventListener("click",function(e){var t=e.target.closest(".game");if(!t)return;cur=+t.dataset.i;renderGames();renderPacks()});
-$("packs").addEventListener("click",function(e){
-  var a=e.target.closest(".pk");if(!a)return;
-  var i=+a.dataset.i,g=G[cur],p=g.p[i],id=g.n+p[0];
-  var ex=cart.filter(function(c){return c.id===id})[0];
-  if(ex)ex.q++;else cart.push({id:id,q:1,price:np(p[2]),label:nf(p[0]+p[1])+" "+g.u+" · "+g.n});
-  renderCart();renderPacks();toast("Ajouté au panier");
+
+packs.addEventListener("click",event=>{
+ const button=event.target.closest(".pack");
+ if(!button)return;
+ selectedProduct=Number(button.dataset.index);
+ result.style.display="none";
+ updateTotal();
 });
-$("cartBody").addEventListener("click",function(e){
-  var t=e.target;
-  var payBtn=t.closest("[data-pay]");
-  if(payBtn){paySel=payBtn.dataset.pay;renderCart();return}
-  if(t.dataset.p!==undefined){cart[+t.dataset.p].q++;renderCart()}
-  else if(t.dataset.m!==undefined){var i=+t.dataset.m;if(--cart[i].q<=0)cart.splice(i,1);renderCart()}
-  else if(t.id==="back"){show("shop")}
-  else if(t.id==="buy"){
-    var v=$("pid").value.trim();
-    var pinfo=$("pinfo").value.trim();
-    if(!/^[A-Za-z0-9]{5,20}$/.test(v)){$("err").textContent="Entre un ID joueur de 5 à 20 lettres ou chiffres.";$("pid").focus();return}
-    if(pinfo.length<4){$("err").textContent="Indique ton numéro ou référence de paiement.";$("pinfo").focus();return}
-    var m=PAY.filter(function(x){return x.id===paySel})[0]||PAY[0];
-    var ref="NT-"+Math.floor(100000+Math.random()*900000);
-    var sum=fcfa(total());
-    cart=[];
-    renderCart("Commande "+ref+" préparée pour l’ID "+v+" ("+sum+" via "+m.label+", contact : "+pinfo+"). Envoie cette référence au support ou à ton opérateur de validation.");
-  }
+
+document.querySelectorAll(".payment").forEach(button=>{
+ button.addEventListener("click",()=>{
+  selectedMethod=button.dataset.method;
+  result.style.display="none";
+  updateTotal();
+ });
 });
-renderGames();renderPacks();show("shop");
+
+document.getElementById("orderButton").addEventListener("click",()=>{
+ const playerId=document.getElementById("playerId").value.trim();
+ const contact=document.getElementById("contact").value.trim();
+
+ if(!/^[A-Za-z0-9]{5,20}$/.test(playerId)){
+  alert("Vérifie ton ID joueur PUBG Mobile.");
+  document.getElementById("playerId").focus();
+  return;
+ }
+ if(contact.length<4){
+  alert("Entre un numéro de contact valide.");
+  document.getElementById("contact").focus();
+  return;
+ }
+
+ const p=products[selectedProduct];
+ const amount=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
+ const names={airtel:"Airtel Money",moov:"Moov Money",card:"Carte bancaire"};
+
+ result.style.display="block";
+ result.textContent=
+  "Démonstration : commande non envoyée. Pack : "+p.uc+" UC"+
+  (p.bonus?" + "+p.bonus+" UC bonus":"")+
+  " | ID joueur : "+playerId+
+  " | Paiement : "+names[selectedMethod]+
+  " | Total : "+amount+
+  ". Aucun paiement n'a été effectué et aucun UC n'a été livré.";
+ result.scrollIntoView({behavior:"smooth",block:"nearest"});
+});
+
+renderPacks();
+updateTotal();
 </script>
 </body>
 </html>
