@@ -246,7 +246,7 @@
     <div class="sticky-inner">
       <div>
         <div class="total-label" id="selectedPackLabel">60 UC</div>
-        <div class="total-val" id="totalPrice">750 FCFA</div>
+        <div class="total-val" id="totalPrice">800 FCFA</div>
       </div>
       <button class="btn-primary" id="orderBtn" onclick="createOrder()">Commander</button>
     </div>
@@ -285,10 +285,15 @@
     };
 
     const PACKS = [
-      { id: "60",   label: "60 UC",   fcfa: 750,   usd: 1.25,  badge: "" },
-      { id: "325",  label: "325 UC",  fcfa: 3500,  usd: 5.50,  badge: "Populaire" },
-      { id: "660",  label: "660 UC",  fcfa: 6800,  usd: 10.50, badge: "Meilleure offre" },
-      { id: "1800", label: "1800 UC", fcfa: 17500, usd: 27.00, badge: "Bonus" }
+      { id: "60",    label: "60 UC",    fcfa: 800,    usd: 1.35,   badge: "" },
+      { id: "325",   label: "325 UC",   fcfa: 4000,   usd: 6.50,   badge: "" },
+      { id: "660",   label: "660 UC",   fcfa: 7000,   usd: 11.50,  badge: "Populaire" },
+      { id: "1800",  label: "1800 UC",  fcfa: 15500,  usd: 25.00,  badge: "" },
+      { id: "3850",  label: "3850 UC",  fcfa: 30000,  usd: 48.00,  badge: "Meilleure offre" },
+      { id: "8100",  label: "8100 UC",  fcfa: 59000,  usd: 95.00,  badge: "" },
+      { id: "16200", label: "16200 UC", fcfa: 120000, usd: 193.00, badge: "" },
+      { id: "24300", label: "24300 UC", fcfa: 170000, usd: 274.00, badge: "" },
+      { id: "32400", label: "32400 UC", fcfa: 230000, usd: 370.00, badge: "VIP" }
     ];
 
     const PROMOS = { "NOVATOP5": 0.05, "TCHAD10": 0.10 };
@@ -438,3 +443,114 @@
   </script>
 </body>
 </html>
+```[cite: 1]
+
+---
+
+### 2. Code complet pour le Worker Cloudflare (`damp-block-77f1`)
+
+```js
+const PACKS = {
+  "60":    { label: "60 UC",    fcfa: 800,    usd: 1.35 },
+  "325":   { label: "325 UC",   fcfa: 4000,   usd: 6.50 },
+  "660":   { label: "660 UC",   fcfa: 7000,   usd: 11.50 },
+  "1800":  { label: "1800 UC",  fcfa: 15500,  usd: 25.00 },
+  "3850":  { label: "3850 UC",  fcfa: 30000,  usd: 48.00 },
+  "8100":  { label: "8100 UC",  fcfa: 59000,  usd: 95.00 },
+  "16200": { label: "16200 UC", fcfa: 120000, usd: 193.00 },
+  "24300": { label: "24300 UC", fcfa: 170000, usd: 274.00 },
+  "32400": { label: "32400 UC", fcfa: 230000, usd: 370.00 }
+};
+
+const PROMOS = {
+  "NOVATOP5": 0.05,
+  "TCHAD10": 0.10
+};
+
+const CORS_HEADERS = {
+  "Access-Control-Allow-Origin": "*",
+  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+  "Access-Control-Allow-Headers": "Content-Type"
+};
+
+function jsonResponse(data, status = 200) {
+  return new Response(JSON.stringify(data), {
+    status,
+    headers: { "Content-Type": "application/json", ...CORS_HEADERS }
+  });
+}
+
+export default {
+  async fetch(request, env) {
+    if (request.method === "OPTIONS") {
+      return new Response(null, { status: 204, headers: CORS_HEADERS });
+    }
+
+    const url = new URL(request.url);
+
+    if (url.pathname === "/api/order" && request.method === "POST") {
+      try {
+        const body = await request.json();
+        const packId = String(body.packId || "");
+        const pack = PACKS[packId];
+        const playerId = String(body.playerId || "").trim();
+        const paymentMethod = ["airtel", "moov", "card"].includes(body.paymentMethod)
+          ? body.paymentMethod
+          : "airtel";
+        const phone = String(body.phone || "").trim();
+        const promoCode = String(body.promoCode || "").trim().toUpperCase();
+
+        if (!pack) {
+          return jsonResponse({ error: "Pack UC invalide." }, 400);
+        }
+        if (!/^\d{5,15}$/.test(playerId)) {
+          return jsonResponse({ error: "ID joueur invalide." }, 400);
+        }
+
+        const isCard = paymentMethod === "card";
+        const discount = PROMOS[promoCode] || 0;
+        const baseAmount = isCard ? pack.usd : pack.fcfa;
+        const total = isCard
+          ? Number((baseAmount * (1 - discount)).toFixed(2))
+          : Math.round(baseAmount * (1 - discount));
+
+        const orderId = `NVT-${Math.floor(100000 + Math.random() * 900000)}`;
+        const order = {
+          orderId,
+          packId,
+          packLabel: pack.label,
+          playerId,
+          paymentMethod,
+          currency: isCard ? "USD" : "FCFA",
+          total,
+          promoCode: discount ? promoCode : "",
+          phone,
+          status: "En attente de paiement",
+          createdAt: new Date().toISOString()
+        };
+
+        await env.NOVATOP_KV.put(`order:${orderId}`, JSON.stringify(order));
+        return jsonResponse({ order }, 201);
+      } catch {
+        return jsonResponse({ error: "Requête JSON invalide." }, 400);
+      }
+    }
+
+    const match = url.pathname.match(/^\/api\/order\/([A-Za-z0-9-]+)$/);
+    if (match && request.method === "GET") {
+      const orderId = match[1].toUpperCase();
+      const raw = await env.NOVATOP_KV.get(`order:${orderId}`);
+      if (!raw) {
+        return jsonResponse({ error: "Commande introuvable." }, 404);
+      }
+      return jsonResponse({ order: JSON.parse(raw) });
+    }
+
+    return jsonResponse({ status: "ok", service: "NovaTop API", packs: PACKS });
+  }
+};
+```[cite: 1]
+
+### Ordre conseillé
+1. Remplace tout le Worker dans **Modifier le code** → **Déployer**.
+2. Remplace tout `index.html` sur GitHub → **Valider les modifications** → attends le feu vert GitHub Actions.
