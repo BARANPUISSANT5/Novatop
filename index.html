@@ -1,207 +1,440 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#080D25">
-<meta name="description" content="NovaTop - Recharge PUBG Mobile UC au Tchad">
-<title>NovaTop - PUBG Mobile UC</title>
-<style>
-:root{--bg:#05091c;--panel:#0d1533;--gold:#e4ad4e;--gold2:#ffdc91;--muted:#a4accb;--border:#25315b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-button,input{font:inherit}
-button{cursor:pointer}
-header{display:flex;justify-content:space-between;align-items:center;padding:14px 16px;background:var(--panel);border-bottom:1px solid var(--border)}
-.logo{display:flex;align-items:center;gap:10px;font-size:23px;font-weight:800}
-.logo img{width:42px;height:42px;object-fit:cover;border-radius:10px;border:1px solid var(--gold)}
-.country{color:var(--gold2);font-size:11px;border:1px solid var(--border);padding:7px 10px;border-radius:20px}
-main{max-width:650px;margin:auto;padding:18px 15px 40px}
-h1{font-size:27px;margin:10px 0}
-.subtitle{color:var(--muted);margin-bottom:20px}
-.hero{border:1px solid var(--border);border-radius:18px;overflow:hidden;background:var(--panel);margin-bottom:24px}
-.hero img{width:100%;display:block;max-height:250px;object-fit:cover}
-.hero-text{padding:14px;color:var(--gold2);font-weight:700}
-.section-title{font-size:19px;margin:22px 0 12px}
-.packs{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
-.pack{background:var(--panel);border:2px solid var(--border);border-radius:16px;padding:17px 8px;text-align:center;color:white;min-height:155px}
-.pack.selected{border-color:var(--gold);background:#111c40}
-.uc{font-size:26px;font-weight:800;color:var(--gold2)}
-.bonus{color:#9ee6b0;font-size:12px;margin:5px 0}
-.price{font-size:18px;font-weight:800;margin-top:12px}
-.old-price{color:var(--muted);font-size:12px;text-decoration:line-through}
-.discount{display:inline-block;margin-top:7px;padding:4px 9px;background:#4a1b18;color:#ffb1a8;border-radius:7px;font-size:11px;font-weight:800}
-.panel{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px;margin-top:20px}
-.payment-options{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
-.payment{background:#111c40;color:white;border:2px solid var(--border);border-radius:12px;padding:12px 5px;font-size:12px;font-weight:700}
-.payment.active{border-color:var(--gold);color:var(--gold2)}
-.payment small{display:block;margin-top:5px;color:var(--muted)}
-label{display:block;margin:15px 0 7px;font-weight:700;font-size:14px}
-input{width:100%;padding:14px;background:#080e27;border:1px solid var(--border);border-radius:10px;color:white;outline:none}
-input:focus{border-color:var(--gold)}
-.total{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:18px;font-weight:800;margin:20px 0}
-.total strong{color:var(--gold2)}
-.order{width:100%;padding:15px;background:linear-gradient(100deg,#c58a2d,#f1cb79);color:#171000;border:0;border-radius:12px;font-size:16px;font-weight:800}
-.notice{color:var(--muted);font-size:12px;line-height:1.6;margin-top:14px}
-.result{display:none;padding:14px;margin-top:15px;border:1px solid var(--gold);border-radius:12px;line-height:1.6}
-footer{text-align:center;padding:20px;color:var(--muted);font-size:12px;border-top:1px solid var(--border)}
-@media(max-width:380px){.payment-options{grid-template-columns:1fr}}
-</style>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaTop — Recharge PUBG Mobile UC Tchad</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --card: #131b2e;
+      --card-hover: #1a243d;
+      --border: #24304f;
+      --gold: #f5b301;
+      --gold-dark: #d99b00;
+      --accent: #38bdf8;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --success: #22c55e;
+      --danger: #ef4444;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding-bottom: 100px; line-height: 1.5; }
+    .container { max-width: 960px; margin: 0 auto; padding: 16px; }
+
+    /* Header */
+    header {
+      background: rgba(11, 15, 25, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky; top: 0; z-index: 50;
+    }
+    .nav { display: flex; justify-content: space-between; align-items: center; padding: 12px 16px; max-width: 960px; margin: 0 auto; }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 800; font-size: 1.2rem; letter-spacing: .5px; }
+    .brand-badge { background: linear-gradient(135deg, var(--gold), #ff8800); color: #000; padding: 4px 10px; border-radius: 8px; font-size: .8rem; font-weight: 900; }
+    .nav-tag { font-size: .75rem; color: var(--gold); border: 1px solid rgba(245,179,1,.4); padding: 4px 10px; border-radius: 99px; }
+
+    /* Hero Banner */
+    .hero {
+      background: linear-gradient(135deg, #16223d 0%, #0f172a 60%, #2a1d06 100%);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      margin: 16px 0 24px;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px;
+    }
+    .hero h1 { font-size: 1.7rem; margin-bottom: 6px; }
+    .hero h1 span { color: var(--gold); }
+    .hero p { color: var(--muted); font-size: .95rem; }
+    .promo-pill { background: rgba(245,179,1,.15); color: var(--gold); border: 1px dashed var(--gold); padding: 8px 14px; border-radius: 10px; font-size: .85rem; font-weight: 600; }
+
+    /* Sections */
+    .section { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 18px; }
+    .section-title { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 1.05rem; font-weight: 700; }
+    .step-num { background: var(--gold); color: #000; width: 24px; height: 24px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center; font-size: .85rem; font-weight: 800; margin-right: 8px; }
+
+    /* Pack Grid */
+    .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(190px, 1fr)); gap: 12px; }
+    .pack-card {
+      background: #0e1526;
+      border: 2px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      cursor: pointer;
+      position: relative;
+      transition: .15s;
+    }
+    .pack-card:hover { background: var(--card-hover); border-color: #3b4d7a; }
+    .pack-card.active { border-color: var(--gold); background: rgba(245,179,1,.08); }
+    .pack-badge {
+      position: absolute; top: -10px; right: 10px;
+      background: var(--gold); color: #000;
+      font-size: .7rem; font-weight: 800; padding: 2px 8px; border-radius: 99px;
+    }
+    .pack-uc { font-size: 1.25rem; font-weight: 800; color: var(--text); margin-bottom: 6px; }
+    .pack-price { font-size: 1rem; font-weight: 700; color: var(--gold); }
+    .pack-sub { font-size: .78rem; color: var(--muted); }
+
+    /* Payments */
+    .pay-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 10px; }
+    .pay-card {
+      background: #0e1526; border: 2px solid var(--border); border-radius: 12px;
+      padding: 14px; cursor: pointer; display: flex; flex-direction: column; gap: 4px; transition: .15s;
+    }
+    .pay-card.active { border-color: var(--accent); background: rgba(56,189,248,.08); }
+    .pay-name { font-weight: 700; font-size: .95rem; }
+    .pay-cur { font-size: .78rem; color: var(--muted); }
+
+    /* Inputs */
+    .form-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    label { display: block; font-size: .85rem; color: var(--muted); margin-bottom: 6px; }
+    input {
+      width: 100%; padding: 12px 14px; border-radius: 10px;
+      border: 1px solid var(--border); background: #0b1020; color: var(--text); font-size: .95rem;
+    }
+    input:focus { outline: none; border-color: var(--gold); }
+    .help-link { color: var(--accent); font-size: .8rem; cursor: pointer; text-decoration: underline; background: none; border: none; }
+
+    /* Promo */
+    .promo-row { display: flex; gap: 8px; margin-top: 12px; }
+    .btn-sec {
+      background: #1e293b; color: var(--text); border: 1px solid var(--border);
+      padding: 10px 16px; border-radius: 10px; font-weight: 600; cursor: pointer;
+    }
+    .btn-sec:hover { background: #2b3a55; }
+    .msg-ok { color: var(--success); font-size: .82rem; margin-top: 6px; }
+    .msg-err { color: var(--danger); font-size: .82rem; margin-top: 6px; }
+
+    /* Sticky Bottom Bar */
+    .sticky-bar {
+      position: fixed; bottom: 0; left: 0; right: 0;
+      background: rgba(19, 27, 46, 0.96); backdrop-filter: blur(8px);
+      border-top: 1px solid var(--border); padding: 12px 16px; z-index: 60;
+    }
+    .sticky-inner { max-width: 960px; margin: 0 auto; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .total-label { font-size: .78rem; color: var(--muted); }
+    .total-val { font-size: 1.3rem; font-weight: 800; color: var(--gold); }
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold), #ff9900); color: #000;
+      border: none; padding: 13px 26px; border-radius: 12px; font-weight: 800; font-size: 1rem;
+      cursor: pointer; transition: .15s;
+    }
+    .btn-primary:hover { filter: brightness(1.08); }
+    .btn-primary:disabled { opacity: .6; cursor: not-allowed; }
+
+    /* Features */
+    .features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .feat { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 14px; font-size: .88rem; }
+    .feat strong { display: block; color: var(--gold); margin-bottom: 4px; }
+
+    /* Modal */
+    .modal-bg {
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,.75);
+      z-index: 100; align-items: center; justify-content: center; padding: 16px;
+    }
+    .modal-bg.open { display: flex; }
+    .modal {
+      background: var(--card); border: 1px solid var(--border); border-radius: 16px;
+      padding: 22px; max-width: 460px; width: 100%;
+    }
+    .modal h3 { margin-bottom: 10px; color: var(--gold); }
+    .order-box { background: #0b1020; border: 1px solid var(--border); border-radius: 12px; padding: 14px; margin: 12px 0; font-size: .9rem; }
+    .order-box div { display: flex; justify-content: space-between; margin-bottom: 6px; }
+    .pay-info { background: rgba(56,189,248,.1); border: 1px solid rgba(56,189,248,.3); padding: 12px; border-radius: 10px; margin-bottom: 14px; font-size: .88rem; }
+    .btn-wa {
+      display: block; width: 100%; text-align: center; text-decoration: none;
+      background: #25D366; color: #000; font-weight: 800; padding: 12px; border-radius: 10px; margin-top: 8px;
+    }
+    .safety { font-size: .8rem; color: var(--muted); text-align: center; margin-top: 18px; }
+    footer { text-align: center; color: var(--muted); font-size: .8rem; margin-top: 24px; }
+  </style>
 </head>
 <body>
-<header>
-  <div class="logo">
-    <img src="uc-pack.png" alt="NovaTop">
-    NovaTop
-  </div>
-  <div class="country">TCHAD · PUBG MOBILE</div>
-</header>
+  <header>
+    <div class="nav">
+      <div class="brand"><span class="brand-badge">NT</span> NovaTop</div>
+      <div class="nav-tag">TCHAD · PUBG MOBILE</div>
+    </div>
+  </header>
 
-<main>
-  <h1>Recharge PUBG Mobile</h1>
-  <p class="subtitle">Choisis ton pack UC et ton moyen de paiement.</p>
-
-  <div class="hero">
-    <img src="14946.jpg" alt="UC PUBG Mobile">
-    <div class="hero-text">Bienvenue chez NovaTop - Recharge PUBG Mobile.</div>
-  </div>
-
-  <h2 class="section-title">1. Choisir un pack UC</h2>
-  <div class="packs" id="packs"></div>
-
-  <div class="panel">
-    <h2 class="section-title">2. Moyen de paiement</h2>
-    <div class="payment-options">
-      <button type="button" class="payment active" data-method="airtel">Airtel Money<small>FCFA</small></button>
-      <button type="button" class="payment" data-method="moov">Moov Money<small>FCFA</small></button>
-      <button type="button" class="payment" data-method="card">Carte bancaire<small>USD ($)</small></button>
+  <main class="container">
+    <div class="hero">
+      <div>
+        <h1>Recharge <span>PUBG Mobile UC</span></h1>
+        <p>Rapide, sécurisé et payable en Airtel Money, Moov Money ou Carte bancaire.</p>
+      </div>
+      <div class="promo-pill">Codes promo : <strong>NOVATOP5</strong> (-5%) · <strong>TCHAD10</strong> (-10%)</div>
     </div>
 
-    <h2 class="section-title">3. Informations du joueur</h2>
-    <label for="playerId">ID joueur PUBG Mobile</label>
-    <input id="playerId" type="text" maxlength="20" placeholder="Entre ton ID joueur" autocomplete="off">
+    <!-- Étape 1 : Packs -->
+    <section class="section">
+      <div class="section-title">
+        <span><span class="step-num">1</span>Choisir un pack UC</span>
+      </div>
+      <div class="grid" id="packGrid"></div>
+    </section>
 
-    <label for="contact">Numéro de contact</label>
-    <input id="contact" type="tel" placeholder="Ton numéro de téléphone" autocomplete="tel">
+    <!-- Étape 2 : Paiement -->
+    <section class="section">
+      <div class="section-title">
+        <span><span class="step-num">2</span>Moyen de paiement</span>
+      </div>
+      <div class="pay-grid" id="payGrid">
+        <div class="pay-card active" data-method="airtel">
+          <span class="pay-name">Airtel Money</span>
+          <span class="pay-cur">FCFA · +235 68 26 60 26</span>
+        </div>
+        <div class="pay-card" data-method="moov">
+          <span class="pay-name">Moov Money</span>
+          <span class="pay-cur">FCFA · +235 98 26 60 26</span>
+        </div>
+        <div class="pay-card" data-method="card">
+          <span class="pay-name">Carte bancaire</span>
+          <span class="pay-cur">USD ($)</span>
+        </div>
+      </div>
+    </section>
 
-    <div class="total">
-      <span>Total à payer</span>
-      <strong id="total">750 FCFA</strong>
+    <!-- Étape 3 : Infos joueur -->
+    <section class="section">
+      <div class="section-title">
+        <span><span class="step-num">3</span>Informations du joueur</span>
+        <button class="help-link" onclick="openModal('idModal')">Comment trouver mon ID ?</button>
+      </div>
+      <div class="form-row">
+        <div>
+          <label for="playerId">ID joueur PUBG Mobile (UID)</label>
+          <input id="playerId" type="text" inputmode="numeric" placeholder="Ex: 5123456789" />
+        </div>
+        <div>
+          <label for="phone">Votre numéro de contact (WhatsApp / Appel)</label>
+          <input id="phone" type="tel" placeholder="Ex: +235 66 XX XX XX" />
+        </div>
+      </div>
+      <div class="promo-row">
+        <input id="promoInput" type="text" placeholder="Code promo (optionnel)" />
+        <button class="btn-sec" onclick="applyPromo()">Appliquer</button>
+      </div>
+      <div id="promoMsg"></div>
+    </section>
+
+    <!-- Suivi de commande -->
+    <section class="section">
+      <div class="section-title">
+        <span>Suivre une commande</span>
+      </div>
+      <div class="promo-row" style="margin-top:0">
+        <input id="trackInput" type="text" placeholder="Ex: NVT-123456" />
+        <button class="btn-sec" onclick="trackOrder()">Vérifier</button>
+      </div>
+      <div id="trackResult" style="margin-top:10px; font-size:.9rem;"></div>
+    </section>
+
+    <!-- Confiance -->
+    <div class="features">
+      <div class="feat"><strong>Livraison rapide</strong>Envoi des UC en quelques minutes après confirmation du paiement.</div>
+      <div class="feat"><strong>Support WhatsApp 7j/7</strong>Assistance directe au +235 68 26 60 26.</div>
+      <div class="feat"><strong>Sécurité garantie</strong>Nous ne demandons jamais votre mot de passe PUBG Mobile.</div>
     </div>
 
-    <button class="order" id="orderButton">Continuer</button>
-    <div class="result" id="result" role="status"></div>
+    <p class="safety">Ne communique jamais ton mot de passe PUBG Mobile ni le code secret de ta carte.</p>
+    <footer>© 2026 NovaTop — Recharge PUBG Mobile UC Tchad</footer>
+  </main>
 
-    <p class="notice">
-      Les tarifs FCFA s'appliquent à Airtel Money et Moov Money.
-      Les tarifs USD s'appliquent à la carte bancaire.
-      Ne communique jamais ton mot de passe PUBG Mobile ni le code secret de ta carte.
-      <br><br>
-      Version de démonstration : le paiement réel et la livraison automatique des UC ne sont pas encore connectés.
-    </p>
+  <!-- Barre fixe en bas -->
+  <div class="sticky-bar">
+    <div class="sticky-inner">
+      <div>
+        <div class="total-label" id="selectedPackLabel">60 UC</div>
+        <div class="total-val" id="totalPrice">750 FCFA</div>
+      </div>
+      <button class="btn-primary" id="orderBtn" onclick="createOrder()">Commander</button>
+    </div>
   </div>
-</main>
 
-<footer>© 2026 NovaTop - Recharge PUBG Mobile UC</footer>
+  <!-- Modale Aide ID -->
+  <div class="modal-bg" id="idModal" onclick="if(event.target===this)closeModal('idModal')">
+    <div class="modal">
+      <h3>Où trouver mon ID joueur ?</h3>
+      <p style="font-size:.9rem; color:var(--muted); margin-bottom:14px;">
+        1. Ouvre <strong>PUBG Mobile</strong>.<br>
+        2. Appuie sur ta <strong>photo de profil</strong> en haut à gauche.<br>
+        3. Copie le numéro <strong>ID</strong> (chiffres uniquement) affiché sous ton pseudo.
+      </p>
+      <button class="btn-primary" style="width:100%" onclick="closeModal('idModal')">Compris</button>
+    </div>
+  </div>
 
-<script>
-const products=[
- {uc:60,bonus:0,fcfa:750,usd:0.99},
- {uc:300,bonus:25,fcfa:3500,usd:4.99},
- {uc:600,bonus:60,fcfa:6800,usd:9.99},
- {uc:1500,bonus:300,fcfa:16500,usd:23.75,oldUsd:25,discount:5}
-];
+  <!-- Modale Confirmation Commande -->
+  <div class="modal-bg" id="orderModal" onclick="if(event.target===this)closeModal('orderModal')">
+    <div class="modal">
+      <h3>Commande enregistrée !</h3>
+      <div class="order-box" id="orderSummary"></div>
+      <div class="pay-info" id="payInstructions"></div>
+      <a class="btn-wa" id="waLink" target="_blank" rel="noopener">Envoyer sur WhatsApp pour valider</a>
+      <button class="btn-sec" style="width:100%; margin-top:8px;" onclick="closeModal('orderModal')">Fermer</button>
+    </div>
+  </div>
 
-let selectedProduct=0;
-let selectedMethod="airtel";
+  <script>
+    const API_URL = "https://damp-block-77f1.moussaadamadoumaye68.workers.dev";
+    const WA_NUMBER = "23568266026";
+    const PAY_NUMBERS = {
+      airtel: "+235 68 26 60 26",
+      moov: "+235 98 26 60 26"
+    };
 
-const packs=document.getElementById("packs");
-const total=document.getElementById("total");
-const result=document.getElementById("result");
+    const PACKS = [
+      { id: "60",   label: "60 UC",   fcfa: 750,   usd: 1.25,  badge: "" },
+      { id: "325",  label: "325 UC",  fcfa: 3500,  usd: 5.50,  badge: "Populaire" },
+      { id: "660",  label: "660 UC",  fcfa: 6800,  usd: 10.50, badge: "Meilleure offre" },
+      { id: "1800", label: "1800 UC", fcfa: 17500, usd: 27.00, badge: "Bonus" }
+    ];
 
-function moneyFCFA(value){
- return value.toLocaleString("fr-FR")+" FCFA";
-}
-function moneyUSD(value){
- return "$"+value.toFixed(2);
-}
+    const PROMOS = { "NOVATOP5": 0.05, "TCHAD10": 0.10 };
 
-function renderPacks(){
- packs.innerHTML=products.map((p,index)=>{
-  const price=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
-  return `
-   <button type="button" class="pack ${index===selectedProduct?"selected":""}" data-index="${index}">
-    <div class="uc">${p.uc.toLocaleString("fr-FR")} UC</div>
-    ${p.bonus?`<div class="bonus">+ ${p.bonus} UC bonus</div>`:""}
-    <div class="price">${price}</div>
-    ${selectedMethod==="card"&&p.oldUsd?`
-     <div class="old-price">Ancien prix : ${moneyUSD(p.oldUsd)}</div>
-     <div class="discount">-${p.discount}% DE RÉDUCTION</div>
-    `:""}
-   </button>
-  `;
- }).join("");
-}
+    let selectedPack = PACKS[0];
+    let selectedMethod = "airtel";
+    let appliedPromo = null;
 
-function updateTotal(){
- const p=products[selectedProduct];
- total.textContent=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
- document.querySelectorAll(".payment").forEach(button=>{
-  const active=button.dataset.method===selectedMethod;
-  button.classList.toggle("active",active);
-  button.setAttribute("aria-pressed",active);
- });
- renderPacks();
-}
+    function formatPrice(pack) {
+      const isCard = selectedMethod === "card";
+      let amount = isCard ? pack.usd : pack.fcfa;
+      if (appliedPromo && PROMOS[appliedPromo]) {
+        amount = isCard ? Number((amount * (1 - PROMOS[appliedPromo])).toFixed(2)) : Math.round(amount * (1 - PROMOS[appliedPromo]));
+      }
+      return isCard ? `${amount.toFixed(2)} $` : `${amount.toLocaleString("fr-FR")} FCFA`;
+    }
 
-packs.addEventListener("click",event=>{
- const button=event.target.closest(".pack");
- if(!button)return;
- selectedProduct=Number(button.dataset.index);
- result.style.display="none";
- updateTotal();
-});
+    function renderPacks() {
+      const grid = document.getElementById("packGrid");
+      grid.innerHTML = PACKS.map(p => `
+        <div class="pack-card ${p.id === selectedPack.id ? "active" : ""}" onclick="selectPack('${p.id}')">
+          ${p.badge ? `<span class="pack-badge">${p.badge}</span>` : ""}
+          <div class="pack-uc">${p.label}</div>
+          <div class="pack-price">${formatPrice(p)}</div>
+          <div class="pack-sub">${selectedMethod === "card" ? `${p.fcfa.toLocaleString("fr-FR")} FCFA` : `${p.usd.toFixed(2)} $ USD`}</div>
+        </div>
+      `).join("");
+      document.getElementById("selectedPackLabel").textContent = selectedPack.label + (appliedPromo ? ` (${appliedPromo})` : "");
+      document.getElementById("totalPrice").textContent = formatPrice(selectedPack);
+    }
 
-document.querySelectorAll(".payment").forEach(button=>{
- button.addEventListener("click",()=>{
-  selectedMethod=button.dataset.method;
-  result.style.display="none";
-  updateTotal();
- });
-});
+    function selectPack(id) {
+      selectedPack = PACKS.find(p => p.id === id);
+      renderPacks();
+    }
 
-document.getElementById("orderButton").addEventListener("click",()=>{
- const playerId=document.getElementById("playerId").value.trim();
- const contact=document.getElementById("contact").value.trim();
+    document.querySelectorAll(".pay-card").forEach(el => {
+      el.addEventListener("click", () => {
+        document.querySelectorAll(".pay-card").forEach(c => c.classList.remove("active"));
+        el.classList.add("active");
+        selectedMethod = el.dataset.method;
+        renderPacks();
+      });
+    });
 
- if(!/^[A-Za-z0-9]{5,20}$/.test(playerId)){
-  alert("Vérifie ton ID joueur PUBG Mobile.");
-  document.getElementById("playerId").focus();
-  return;
- }
- if(contact.length<4){
-  alert("Entre un numéro de contact valide.");
-  document.getElementById("contact").focus();
-  return;
- }
+    function applyPromo() {
+      const code = document.getElementById("promoInput").value.trim().toUpperCase();
+      const msg = document.getElementById("promoMsg");
+      if (!code) { appliedPromo = null; msg.textContent = ""; renderPacks(); return; }
+      if (PROMOS[code]) {
+        appliedPromo = code;
+        msg.className = "msg-ok";
+        msg.textContent = `Code ${code} appliqué (-${PROMOS[code]*100}%) !`;
+      } else {
+        appliedPromo = null;
+        msg.className = "msg-err";
+        msg.textContent = "Code promo invalide.";
+      }
+      renderPacks();
+    }
 
- const p=products[selectedProduct];
- const amount=selectedMethod==="card"?moneyUSD(p.usd):moneyFCFA(p.fcfa);
- const names={airtel:"Airtel Money",moov:"Moov Money",card:"Carte bancaire"};
+    async function createOrder() {
+      const playerId = document.getElementById("playerId").value.trim();
+      const phone = document.getElementById("phone").value.trim();
+      if (!/^\d{5,15}$/.test(playerId)) {
+        alert("Veuillez entrer un ID joueur PUBG Mobile valide (chiffres uniquement).");
+        return;
+      }
+      const btn = document.getElementById("orderBtn");
+      btn.disabled = true; btn.textContent = "Envoi...";
 
- result.style.display="block";
- result.textContent=
-  "Démonstration : commande non envoyée. Pack : "+p.uc+" UC"+
-  (p.bonus?" + "+p.bonus+" UC bonus":"")+
-  " | ID joueur : "+playerId+
-  " | Paiement : "+names[selectedMethod]+
-  " | Total : "+amount+
-  ". Aucun paiement n'a été effectué et aucun UC n'a été livré.";
- result.scrollIntoView({behavior:"smooth",block:"nearest"});
-});
+      try {
+        const res = await fetch(`${API_URL}/api/order`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({
+            packId: selectedPack.id,
+            playerId,
+            paymentMethod: selectedMethod,
+            phone,
+            promoCode: appliedPromo || ""
+          })
+        });
+        const data = await res.json();
+        if (!res.ok) { alert(data.error || "Erreur lors de la commande."); return; }
 
-renderPacks();
-updateTotal();
-</script>
+        const o = data.order;
+        const payLabel = o.paymentMethod === "airtel" ? "Airtel Money" : o.paymentMethod === "moov" ? "Moov Money" : "Carte bancaire";
+        const totalStr = o.currency === "USD" ? `${o.total} $` : `${o.total.toLocaleString("fr-FR")} FCFA`;
+
+        document.getElementById("orderSummary").innerHTML = `
+          <div><span>N° Commande</span><strong>${o.orderId}</strong></div>
+          <div><span>Pack</span><strong>${o.packLabel}</strong></div>
+          <div><span>ID Joueur</span><strong>${o.playerId}</strong></div>
+          <div><span>Paiement</span><strong>${payLabel}</strong></div>
+          <div><span>Total</span><strong style="color:var(--gold)">${totalStr}</strong></div>
+        `;
+
+        if (o.paymentMethod === "airtel" || o.paymentMethod === "moov") {
+          const num = PAY_NUMBERS[o.paymentMethod];
+          document.getElementById("payInstructions").innerHTML =
+            `Effectuez le transfert de <strong>${totalStr}</strong> via <strong>${payLabel}</strong> au numéro :<br>
+             <strong style="font-size:1.1rem; color:var(--text)">${num}</strong><br>
+             Puis envoyez la confirmation sur WhatsApp.`;
+        } else {
+          document.getElementById("payInstructions").innerHTML =
+            `Cliquez sur le bouton WhatsApp ci-dessous pour recevoir le lien de paiement sécurisé par carte (${totalStr}).`;
+        }
+
+        const waMsg = encodeURIComponent(
+          `Bonjour NovaTop !\nCommande : ${o.orderId}\nPack : ${o.packLabel}\nID Joueur : ${o.playerId}\nPaiement : ${payLabel}\nTotal : ${totalStr}${o.phone ? `\nContact : ${o.phone}` : ""}`
+        );
+        document.getElementById("waLink").href = `https://wa.me/${WA_NUMBER}?text=${waMsg}`;
+        openModal("orderModal");
+      } catch {
+        alert("Impossible de contacter le serveur. Vérifiez votre connexion.");
+      } finally {
+        btn.disabled = false; btn.textContent = "Commander";
+      }
+    }
+
+    async function trackOrder() {
+      const id = document.getElementById("trackInput").value.trim().toUpperCase();
+      const out = document.getElementById("trackResult");
+      if (!id) return;
+      out.textContent = "Recherche...";
+      try {
+        const res = await fetch(`${API_URL}/api/order/${encodeURIComponent(id)}`);
+        const data = await res.json();
+        if (!res.ok) { out.innerHTML = `<span class="msg-err">${data.error || "Commande introuvable."}</span>`; return; }
+        const o = data.order;
+        out.innerHTML = `<div class="order-box">
+          <div><span>N°</span><strong>${o.orderId}</strong></div>
+          <div><span>Pack</span><strong>${o.packLabel}</strong></div>
+          <div><span>ID Joueur</span><strong>${o.playerId}</strong></div>
+          <div><span>Statut</span><strong style="color:var(--gold)">${o.status}</strong></div>
+        </div>`;
+      } catch {
+        out.innerHTML = `<span class="msg-err">Erreur réseau.</span>`;
+      }
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add("open"); }
+    function closeModal(id) { document.getElementById(id).classList.remove("open"); }
+
+    renderPacks();
+  </script>
 </body>
 </html>
