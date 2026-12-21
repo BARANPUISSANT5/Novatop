@@ -207,7 +207,7 @@
           <input id="playerId" type="text" inputmode="numeric" placeholder="Ex: 5123456789" />
         </div>
         <div>
-          <label for="phone">Votre numéro de contact (WhatsApp / Appel)</label>
+          <label for="phone">Votre numéro (Airtel Money si paiement automatique, sinon WhatsApp)</label>
           <input id="phone" type="tel" placeholder="Ex: +235 66 XX XX XX" />
         </div>
       </div>
@@ -285,7 +285,7 @@
     };
 
     const PACKS = [
-      { id: "60",    label: "60 UC",    fcfa: 800,    usd: 1.35,   badge: "" },
+      { id: "60",    label: "60 UC",    fcfa: 750,    usd: 1.35,   badge: "" },
       { id: "325",   label: "325 UC",   fcfa: 4000,   usd: 6.50,   badge: "" },
       { id: "660",   label: "660 UC",   fcfa: 7000,   usd: 11.50,  badge: "Populaire" },
       { id: "1800",  label: "1800 UC",  fcfa: 15500,  usd: 25.00,  badge: "" },
@@ -392,7 +392,11 @@
           <div><span>Total</span><strong style="color:var(--gold)">${totalStr}</strong></div>
         `;
 
-        if (o.paymentMethod === "airtel" || o.paymentMethod === "moov") {
+        if (o.paymentMethod === "airtel" && o.auto) {
+          document.getElementById("payInstructions").innerHTML =
+            `Une demande de paiement de <strong>${totalStr}</strong> vient d’être envoyée sur votre téléphone Airtel Money. Tapez votre code PIN pour confirmer.<br><strong id="payState">En attente de votre confirmation…</strong>`;
+          pollOrder(o.orderId);
+        } else if (o.paymentMethod === "airtel" || o.paymentMethod === "moov") {
           const num = PAY_NUMBERS[o.paymentMethod];
           document.getElementById("payInstructions").innerHTML =
             `Effectuez le transfert de <strong>${totalStr}</strong> via <strong>${payLabel}</strong> au numéro :<br>
@@ -436,6 +440,19 @@
       }
     }
 
+    async function pollOrder(id, n = 0) {
+      const el = document.getElementById("payState");
+      if (!el) return;
+      if (n > 40) { el.textContent = "Pas de confirmation reçue. Si vous avez payé, écrivez-nous sur WhatsApp."; return; }
+      try {
+        const res = await fetch(`${API_URL}/api/order/${id}`);
+        const o = (await res.json()).order;
+        if (o.state === "paid" || o.state === "delivered") { el.style.color = "var(--gold)"; el.textContent = "Paiement reçu ✔ Livraison en cours."; return; }
+        if (o.state === "failed") { el.textContent = "Paiement refusé ou expiré. Vous pouvez recommander."; return; }
+      } catch {}
+      setTimeout(() => pollOrder(id, n + 1), 4000);
+    }
+
     function openModal(id) { document.getElementById(id).classList.add("open"); }
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
 
@@ -443,114 +460,3 @@
   </script>
 </body>
 </html>
-```[cite: 1]
-
----
-
-### 2. Code complet pour le Worker Cloudflare (`damp-block-77f1`)
-
-```js
-const PACKS = {
-  "60":    { label: "60 UC",    fcfa: 800,    usd: 1.35 },
-  "325":   { label: "325 UC",   fcfa: 4000,   usd: 6.50 },
-  "660":   { label: "660 UC",   fcfa: 7000,   usd: 11.50 },
-  "1800":  { label: "1800 UC",  fcfa: 15500,  usd: 25.00 },
-  "3850":  { label: "3850 UC",  fcfa: 30000,  usd: 48.00 },
-  "8100":  { label: "8100 UC",  fcfa: 59000,  usd: 95.00 },
-  "16200": { label: "16200 UC", fcfa: 120000, usd: 193.00 },
-  "24300": { label: "24300 UC", fcfa: 170000, usd: 274.00 },
-  "32400": { label: "32400 UC", fcfa: 230000, usd: 370.00 }
-};
-
-const PROMOS = {
-  "NOVATOP5": 0.05,
-  "TCHAD10": 0.10
-};
-
-const CORS_HEADERS = {
-  "Access-Control-Allow-Origin": "*",
-  "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
-  "Access-Control-Allow-Headers": "Content-Type"
-};
-
-function jsonResponse(data, status = 200) {
-  return new Response(JSON.stringify(data), {
-    status,
-    headers: { "Content-Type": "application/json", ...CORS_HEADERS }
-  });
-}
-
-export default {
-  async fetch(request, env) {
-    if (request.method === "OPTIONS") {
-      return new Response(null, { status: 204, headers: CORS_HEADERS });
-    }
-
-    const url = new URL(request.url);
-
-    if (url.pathname === "/api/order" && request.method === "POST") {
-      try {
-        const body = await request.json();
-        const packId = String(body.packId || "");
-        const pack = PACKS[packId];
-        const playerId = String(body.playerId || "").trim();
-        const paymentMethod = ["airtel", "moov", "card"].includes(body.paymentMethod)
-          ? body.paymentMethod
-          : "airtel";
-        const phone = String(body.phone || "").trim();
-        const promoCode = String(body.promoCode || "").trim().toUpperCase();
-
-        if (!pack) {
-          return jsonResponse({ error: "Pack UC invalide." }, 400);
-        }
-        if (!/^\d{5,15}$/.test(playerId)) {
-          return jsonResponse({ error: "ID joueur invalide." }, 400);
-        }
-
-        const isCard = paymentMethod === "card";
-        const discount = PROMOS[promoCode] || 0;
-        const baseAmount = isCard ? pack.usd : pack.fcfa;
-        const total = isCard
-          ? Number((baseAmount * (1 - discount)).toFixed(2))
-          : Math.round(baseAmount * (1 - discount));
-
-        const orderId = `NVT-${Math.floor(100000 + Math.random() * 900000)}`;
-        const order = {
-          orderId,
-          packId,
-          packLabel: pack.label,
-          playerId,
-          paymentMethod,
-          currency: isCard ? "USD" : "FCFA",
-          total,
-          promoCode: discount ? promoCode : "",
-          phone,
-          status: "En attente de paiement",
-          createdAt: new Date().toISOString()
-        };
-
-        await env.NOVATOP_KV.put(`order:${orderId}`, JSON.stringify(order));
-        return jsonResponse({ order }, 201);
-      } catch {
-        return jsonResponse({ error: "Requête JSON invalide." }, 400);
-      }
-    }
-
-    const match = url.pathname.match(/^\/api\/order\/([A-Za-z0-9-]+)$/);
-    if (match && request.method === "GET") {
-      const orderId = match[1].toUpperCase();
-      const raw = await env.NOVATOP_KV.get(`order:${orderId}`);
-      if (!raw) {
-        return jsonResponse({ error: "Commande introuvable." }, 404);
-      }
-      return jsonResponse({ order: JSON.parse(raw) });
-    }
-
-    return jsonResponse({ status: "ok", service: "NovaTop API", packs: PACKS });
-  }
-};
-```[cite: 1]
-
-### Ordre conseillé
-1. Remplace tout le Worker dans **Modifier le code** → **Déployer**.
-2. Remplace tout `index.html` sur GitHub → **Valider les modifications** → attends le feu vert GitHub Actions.
